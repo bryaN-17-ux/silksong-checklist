@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist 100% - Silksong (interativo)</title>
+<style>
+  :root { --bg:#4a4a4a; --panel:#2f2f2f; --text:#f2f2f2; --accent:#7fd6a0; --gold:#f0c040; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,Arial,sans-serif; }
+  header { position:sticky; top:0; z-index:20; background:var(--panel); padding:10px 14px; box-shadow:0 2px 8px #0008; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; }
+  h1 { font-size:1.05rem; margin:0 0 6px; text-align:center; }
+  .bar { width:100%; max-width:520px; height:14px; background:#111; border-radius:8px; overflow:hidden; margin:6px auto; }
+  .bar > div { height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--gold)); transition:width .25s; }
+  #total { text-align:center; font-weight:600; }
+  button.ui { background:#444; color:var(--text); border:1px solid #666; border-radius:6px; padding:6px 10px; cursor:pointer; font-size:.85rem; }
+  button.ui:hover { background:#555; }
+  button.ui.on { background:var(--gold); color:#000; }
+  #sections { display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:center; font-size:.8rem; margin-top:6px; }
+  #sections span b { color:var(--gold); }
+  main { display:flex; justify-content:center; padding:14px; }
+  #stage { position:relative; width:100%; max-width:688px; user-select:none; touch-action:manipulation; }
+  #stage img { width:100%; display:block; pointer-events:none; border-radius:6px; }
+  .hot { position:absolute; padding:0; margin:0; border:2px solid transparent; border-radius:50%; background:transparent; cursor:pointer; transition:background .15s, box-shadow .15s; }
+  .hot.shape { border-radius:14px; }
+  .hot:hover { border-color:#ffffff88; }
+  .hot.checked { background:rgba(127,214,160,.55); box-shadow:0 0 10px 2px rgba(127,214,160,.8); border-color:#b8f5cf; }
+  .hot.checked::after { content:"✔"; color:#06310f; font-weight:900; font-size:clamp(10px,2.4vw,18px); position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+  .hot.shape.checked::after { display:none; }
+  body.calibrating .hot { outline:1px dashed var(--gold); cursor:move; border-color:var(--gold); background:rgba(240,192,64,.25); touch-action:none; }
+  footer { text-align:center; font-size:.75rem; color:#ccc; padding:10px 14px 30px; line-height:1.5; }
+  footer a { color:var(--gold); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Checklist 100% — Hollow Knight: Silksong</h1>
+  <div id="total">0 / 0 (0%)</div>
+  <div class="bar"><div id="fill"></div></div>
+  <div class="row">
+    <button class="ui" id="btnCal">Modo calibrar</button>
+    <button class="ui" id="btnCopy" hidden>Copiar coordenadas</button>
+    <button class="ui" id="btnResetPos" hidden>Restaurar posições</button>
+    <button class="ui" id="btnExport">Exportar progresso</button>
+    <button class="ui" id="btnImport">Importar progresso</button>
+    <button class="ui" id="btnReset">Zerar tudo</button>
+    <input type="file" id="fileIn" accept="application/json" hidden>
+  </div>
+  <div id="sections"></div>
+</header>
+
+<main>
+  <div id="stage">
+    <img src="checklist.png" alt="Checklist 100% de Hollow Knight: Silksong">
+  </div>
+</main>
+
+<footer>
+  Imagem original do checklist: canal <strong>M4Ximizando</strong> —
+  <a href="https://youtu.be/yO20K0Y3RBQ" target="_blank" rel="noopener">vídeo de origem</a>.<br>
+  Projeto de fã, sem fins lucrativos e sem vínculo oficial. Hollow Knight: Silksong © Team Cherry.<br>
+  Veja o README do repositório para os créditos completos.
+</footer>
+
+<script>
+const IMG_W = 688, IMG_H = 1024;
+const KEY_CHECK = "silksong-checklist-v1";
+const KEY_POS   = "silksong-checklist-pos-v1";
+
+/* ---------- Definição dos itens (coordenadas em pixels da imagem 688x1024) ---------- */
+const items = [];
+function add(section, prefix, xs, ys, w, h, shape) {
+  let n = 1;
+  ys.forEach(y => xs.forEach(x => {
+    items.push({ id: `${prefix}-${n++}`, section, x, y, w, h, shape: !!shape });
+  }));
+}
+
+add("Topo – Máscaras",   "mask",  [108,150,191,233,274], [62], 36, 46, true);
+add("Topo – Carretéis",  "spool", [108,149,190,232,274,316,357,399,440], [115], 38, 46, true);
+add("Topo – Círculos",   "topc",  [488,533,577,622], [64], 38, 38);
+add("Topo – Kunais",     "kunai", [488,533,577,622], [175], 30, 170, true);
+add("Topo – Itens",      "row",   [115,211,307,406], [173,220], 36, 36);
+add("Agulhas",           "needle",[70,261], [280,326,375], 38, 38);
+add("Brasões",           "crest", [482,525,568,610], [313,361], 38, 38);
+add("Vermelho",          "red",   [135,228,319], [468,517,567,617,663,711], 36, 36);
+add("Azul",              "blue",  [420,507,602], [471,520,570,617,662,711,748], 36, 36);
+add("Amarelo",           "yellow",[135,228,319], [815,862,910,957], 36, 36);
+add("Branco",            "white", [420,512,602], [860,908,958], 36, 36);
+
+/* ---------- Estado ---------- */
+let checked = {};
+try { checked = JSON.parse(localStorage.getItem(KEY_CHECK)) || {}; } catch (e) { checked = {}; }
+
+const defaultPos = {};
+items.forEach(it => defaultPos[it.id] = { x: it.x, y: it.y });
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY_POS)) || {};
+  items.forEach(it => { if (saved[it.id]) { it.x = saved[it.id].x; it.y = saved[it.id].y; } });
+} catch (e) {}
+
+const stage = document.getElementById("stage");
+let calibrating = false;
+
+/* ---------- Render ---------- */
+function place(el, it) {
+  el.style.left   = ((it.x - it.w / 2) / IMG_W * 100) + "%";
+  el.style.top    = ((it.y - it.h / 2) / IMG_H * 100) + "%";
+  el.style.width  = (it.w / IMG_W * 100) + "%";
+  el.style.height = (it.h / IMG_H * 100) + "%";
+}
+
+items.forEach(it => {
+  const b = document.createElement("button");
+  b.className = "hot" + (it.shape ? " shape" : "");
+  b.type = "button";
+  b.title = it.section;
+  b.setAttribute("aria-label", it.section + " " + it.id);
+  place(b, it);
+  if (checked[it.id]) b.classList.add("checked");
+  it.el = b;
+
+  let dragging = false, moved = false;
+
+  b.addEventListener("click", () => {
+    if (calibrating) return;
+    checked[it.id] = !checked[it.id];
+    if (!checked[it.id]) delete checked[it.id];
+    b.classList.toggle("checked", !!checked[it.id]);
+    saveChecks(); updateProgress();
+  });
+
+  b.addEventListener("pointerdown", e => {
+    if (!calibrating) return;
+    dragging = true; moved = false;
+    b.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  b.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const r = stage.getBoundingClientRect();
+    it.x = Math.round((e.clientX - r.left) / r.width  * IMG_W);
+    it.y = Math.round((e.clientY - r.top)  / r.height * IMG_H);
+    place(b, it); moved = true;
+  });
+  b.addEventListener("pointerup", () => {
+    if (!dragging) return;
+    dragging = false;
+    if (moved) savePositions();
+  });
+
+  stage.appendChild(b);
+});
+
+/* ---------- Progresso ---------- */
+function updateProgress() {
+  const total = items.length;
+  const done = items.filter(i => checked[i.id]).length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById("total").textContent = `${done} / ${total} (${pct}%)`;
+  document.getElementById("fill").style.width = pct + "%";
+
+  const groups = {};
+  items.forEach(i => {
+    groups[i.section] = groups[i.section] || { d: 0, t: 0 };
+    groups[i.section].t++;
+    if (checked[i.id]) groups[i.section].d++;
+  });
+  document.getElementById("sections").innerHTML = Object.entries(groups)
+    .map(([name, g]) => `<span>${name}: <b>${g.d}/${g.t}</b></span>`).join("");
+}
+
+function saveChecks()    { localStorage.setItem(KEY_CHECK, JSON.stringify(checked)); }
+function savePositions() {
+  const out = {};
+  items.forEach(i => out[i.id] = { x: i.x, y: i.y });
+  localStorage.setItem(KEY_POS, JSON.stringify(out));
+}
+
+/* ---------- Botões ---------- */
+const btnCal = document.getElementById("btnCal");
+const btnCopy = document.getElementById("btnCopy");
+const btnResetPos = document.getElementById("btnResetPos");
+
+btnCal.addEventListener("click", () => {
+  calibrating = !calibrating;
+  document.body.classList.toggle("calibrating", calibrating);
+  btnCal.classList.toggle("on", calibrating);
+  btnCal.textContent = calibrating ? "Sair da calibração" : "Modo calibrar";
+  btnCopy.hidden = btnResetPos.hidden = !calibrating;
+});
+
+btnCopy.addEventListener("click", async () => {
+  const txt = items.map(i => `  { id: "${i.id}", x: ${i.x}, y: ${i.y} }`).join(",\n");
+  try { await navigator.clipboard.writeText("[\n" + txt + "\n]"); alert("Coordenadas copiadas!"); }
+  catch (e) { prompt("Copie as coordenadas:", "[" + txt.replace(/\n/g, "") + "]"); }
+});
+
+btnResetPos.addEventListener("click", () => {
+  if (!confirm("Restaurar as posições originais dos marcadores?")) return;
+  items.forEach(i => { i.x = defaultPos[i.id].x; i.y = defaultPos[i.id].y; place(i.el, i); });
+  localStorage.removeItem(KEY_POS);
+});
+
+document.getElementById("btnReset").addEventListener("click", () => {
+  if (!confirm("Zerar todo o progresso?")) return;
+  checked = {};
+  items.forEach(i => i.el.classList.remove("checked"));
+  saveChecks(); updateProgress();
+});
+
+document.getElementById("btnExport").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({ checked }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "silksong-progresso.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+const fileIn = document.getElementById("fileIn");
+document.getElementById("btnImport").addEventListener("click", () => fileIn.click());
+fileIn.addEventListener("change", () => {
+  const f = fileIn.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      checked = data.checked || {};
+      items.forEach(i => i.el.classList.toggle("checked", !!checked[i.id]));
+      saveChecks(); updateProgress();
+    } catch (e) { alert("Arquivo inválido."); }
+  };
+  reader.readAsText(f);
+  fileIn.value = "";
+});
+
+updateProgress();
+</script>
+</body>
+</html>
