@@ -1,8 +1,9 @@
 # Checklist 100% Interativo — Hollow Knight: Silksong
 
 Versão interativa e de código aberto do checklist 100% de *Hollow Knight: Silksong*.
-Clique em cada item para marcá-lo; o progresso é salvo automaticamente no navegador
-(`localStorage`) e pode ser exportado/importado em JSON.
+Clique em cada item para marcá-lo; passe o mouse (ou toque) para ver o nome.
+O progresso é salvo automaticamente no navegador (`localStorage`) e pode ser
+exportado/importado em JSON.
 
 **Objetivo do projeto:** demonstrar que é possível transformar uma imagem de checklist
 em um site interativo. É um projeto de fã, educacional e sem fins lucrativos.
@@ -13,6 +14,8 @@ em um site interativo. É um projeto de fã, educacional e sem fins lucrativos.
   Vídeo de origem: https://youtu.be/yO20K0Y3RBQ
   Todos os direitos sobre a arte/organização da imagem pertencem ao(à) autor(a) original.
   Este repositório **não reivindica autoria** sobre ela.
+- **Nomes dos itens:** conferidos na [Hollow Knight Wiki](https://hollowknight.wiki/w/Tool)
+  e em guias da comunidade.
 - **Hollow Knight: Silksong** e todos os seus personagens, itens e ícones
   são © **Team Cherry**. Este projeto **não é oficial** e não possui qualquer
   vínculo com a Team Cherry.
@@ -28,7 +31,7 @@ abra uma *issue* ou entre em contato e o material será retirado prontamente.
 
 1. Coloque `checklist.png` na mesma pasta do `index.html`.
 2. Abra o `index.html` no navegador, ou publique pelo **GitHub Pages**
-   (Settings → Pages → branch `main`, pasta `/root`).
+   (Settings → Pages → branch `main`, pasta `/ (root)`).
 
 ## Ajustando os marcadores
 

@@ -29,6 +29,8 @@
   .hot.checked::after { content:"✔"; color:#06310f; font-weight:900; font-size:clamp(10px,2.4vw,18px); position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
   .hot.shape.checked::after { display:none; }
   body.calibrating .hot { outline:1px dashed var(--gold); cursor:move; border-color:var(--gold); background:rgba(240,192,64,.25); touch-action:none; }
+  #tip { position:fixed; z-index:60; pointer-events:none; display:none; max-width:240px; background:rgba(15,15,15,.95); color:#fff; border:1px solid var(--gold); border-radius:8px; padding:6px 10px; font-size:.85rem; line-height:1.3; box-shadow:0 4px 14px #000a; }
+  #tip small { display:block; color:#bbb; font-size:.7rem; margin-top:2px; }
   footer { text-align:center; font-size:.75rem; color:#ccc; padding:10px 14px 30px; line-height:1.5; }
   footer a { color:var(--gold); }
 </style>
@@ -56,38 +58,98 @@
   </div>
 </main>
 
+<div id="tip"></div>
+
 <footer>
   Imagem original do checklist: canal <strong>M4Ximizando</strong> —
   <a href="https://youtu.be/yO20K0Y3RBQ" target="_blank" rel="noopener">vídeo de origem</a>.<br>
+  Nomes dos itens conferidos na <a href="https://hollowknight.wiki/w/Tool" target="_blank" rel="noopener">Hollow Knight Wiki</a>.<br>
   Projeto de fã, sem fins lucrativos e sem vínculo oficial. Hollow Knight: Silksong © Team Cherry.<br>
   Veja o README do repositório para os créditos completos.
 </footer>
 
 <script>
 const IMG_W = 688, IMG_H = 1024;
-const KEY_CHECK = "silksong-checklist-v1";
-const KEY_POS   = "silksong-checklist-pos-v1";
+const KEY_CHECK = "silksong-checklist-v2";
+const KEY_POS   = "silksong-checklist-pos-v2";
 
-/* ---------- Definição dos itens (coordenadas em pixels da imagem 688x1024) ---------- */
+/* ---------- Definição dos itens (coordenadas em pixels da imagem 688x1024) ----------
+   add(seção, prefixo, xs, ys, largura, altura, formaRetangular, nomes, inicio, twinDe)
+   Os itens são gerados linha por linha (de cima para baixo, da esquerda para a direita). */
 const items = [];
-function add(section, prefix, xs, ys, w, h, shape) {
-  let n = 1;
+function add(section, prefix, xs, ys, w, h, shape, names, start, twin) {
+  let n = start || 1, k = 0;
   ys.forEach(y => xs.forEach(x => {
-    items.push({ id: `${prefix}-${n++}`, section, x, y, w, h, shape: !!shape });
+    const key = `${prefix}-${n}`;
+    items.push({
+      id: twin ? `${key}-twin` : key,
+      key,
+      twin: !!twin,
+      name: names[k++] || `${section} ${n}`,
+      section, x, y, w, h, shape: !!shape
+    });
+    n++;
   }));
 }
 
-add("Topo – Máscaras",   "mask",  [108,150,191,233,274], [62], 36, 46, true);
-add("Topo – Carretéis",  "spool", [108,149,190,232,274,316,357,399,440], [115], 38, 46, true);
-add("Topo – Círculos",   "topc",  [488,533,577,622], [64], 38, 38);
-add("Topo – Kunais",     "kunai", [488,533,577,622], [175], 30, 170, true);
-add("Topo – Itens",      "row",   [115,211,307,406], [173,220], 36, 36);
-add("Agulhas",           "needle",[70,261], [280,326,375], 38, 38);
-add("Brasões",           "crest", [482,525,568,610], [313,361], 38, 38);
-add("Vermelho",          "red",   [135,228,319], [468,517,567,617,663,711], 36, 36);
-add("Azul",              "blue",  [420,507,602], [471,520,570,617,662,711,748], 36, 36);
-add("Amarelo",           "yellow",[135,228,319], [815,862,910,957], 36, 36);
-add("Branco",            "white", [420,512,602], [860,908,958], 36, 36);
+/* Topo */
+add("Máscaras", "mask", [108,150,191,233,274], [62], 36, 46, true,
+  ["Mask 1/5 (4 Mask Shards)","Mask 2/5 (4 Mask Shards)","Mask 3/5 (4 Mask Shards)","Mask 4/5 (4 Mask Shards)","Mask 5/5 (4 Mask Shards)"]);
+
+add("Carretéis de Seda", "spool", [108,149,190,232,274,316,357,399,440], [115], 38, 46, true,
+  ["Silk Spool 1/9 (2 Spool Fragments)","Silk Spool 2/9 (2 Spool Fragments)","Silk Spool 3/9 (2 Spool Fragments)",
+   "Silk Spool 4/9 (2 Spool Fragments)","Silk Spool 5/9 (2 Spool Fragments)","Silk Spool 6/9 (2 Spool Fragments)",
+   "Silk Spool 7/9 (2 Spool Fragments)","Silk Spool 8/9 (2 Spool Fragments)","Silk Spool 9/9 (2 Spool Fragments)"]);
+
+const needleNames = ["Sharpened Needle","Shining Needle","Hivesteel Needle","Pale Steel Needle"];
+add("Upgrades da Agulha", "needle", [488,533,577,622], [64], 38, 38, false, needleNames);
+add("Upgrades da Agulha", "needle", [488,533,577,622], [175], 30, 170, true, needleNames, 1, true); // desenhos das agulhas = mesmo item
+
+/* Habilidades (Ancestral Arts) */
+add("Habilidades", "ability", [115,211,307,406], [173,220], 36, 36, false,
+  ["Swift Step","Drifter's Cloak","Cling Grip","Needolin","Needle Strike","Clawline","Faydown Cloak","Silk Soar"]);
+
+/* Crests (brasões) */
+add("Crests (Brasões)", "crest", [70],  [280,326,375], 38, 38, false, ["Reaper Crest","Wanderer Crest","Beast Crest"]);
+add("Crests (Brasões)", "crest", [261], [280,326,375], 38, 38, false, ["Witch Crest","Architect Crest","Shaman Crest"], 4);
+
+/* Upgrades de bolsa e kit */
+add("Tool Pouch", "pouch", [482,525,568,610], [313], 38, 38, false,
+  ["Tool Pouch (upgrade 1/4)","Tool Pouch (upgrade 2/4)","Tool Pouch (upgrade 3/4)","Tool Pouch (upgrade 4/4)"]);
+add("Crafting Kit", "kit", [482,525,568,610], [361], 38, 38, false,
+  ["Crafting Kit (upgrade 1/4)","Crafting Kit (upgrade 2/4)","Crafting Kit (upgrade 3/4)","Crafting Kit (upgrade 4/4)"]);
+
+/* Ferramentas vermelhas (18) */
+add("Ferramentas Vermelhas", "red", [135,228,319], [468,517,567,617,663,711], 36, 36, false,
+  ["Straight Pin","Threefold Pin","Sting Shard",
+   "Tacks","Longpin","Curveclaw",
+   "Throwing Ring","Pimpillo","Conchcutter",
+   "Silkshot","Delver's Drill","Cogwork Wheel",
+   "Cogfly","Rosary Cannon","Voltvessels",
+   "Flintslate","Flea Brew","Plasmium Phial"]);
+
+/* Ferramentas azuis (21) */
+add("Ferramentas Azuis", "blue", [420,507,602], [471,520,570,617,662,711,748], 36, 36, false,
+  ["Druid's Eye","Magma Bell","Warding Bell",
+   "Pollip Pouch","Fractured Mask","Multibinder",
+   "Weavelight","Sawtooth Circlet","Injector Band",
+   "Spool Extender","Reserve Bind","Claw Mirror",
+   "Memory Crystal","Snitch Pick","Volt Filament",
+   "Quick Sling","Wreath of Purity","Longclaw",
+   "Wispfire Lantern","Egg of Flealia","Pin Badge"]);
+
+/* Ferramentas amarelas (12) */
+add("Ferramentas Amarelas", "yellow", [135,228,319], [815,862,910,957], 36, 36, false,
+  ["Compass","Shard Pendant","Magnetite Brooch",
+   "Weighted Belt","Barbed Bracelet","Dead Bug's Purse",
+   "Magnetite Dice","Scuttlebrace","Ascendant's Grip",
+   "Spider Strings","Silkspeed Anklets","Thief's Mark"]);
+
+/* Silk Skills (6) e Silk Hearts (3) */
+add("Silk Skills", "skill", [420,512,602], [860,908], 36, 36, false,
+  ["Silkspear","Thread Storm","Cross Stitch","Sharpdart","Rune Rage","Pale Nails"]);
+add("Silk Hearts", "heart", [420,512,602], [958], 36, 36, false,
+  ["Silk Heart 1/3","Silk Heart 2/3","Silk Heart 3/3"]);
 
 /* ---------- Estado ---------- */
 let checked = {};
@@ -101,7 +163,30 @@ try {
 } catch (e) {}
 
 const stage = document.getElementById("stage");
+const tip = document.getElementById("tip");
+const byKey = {};
 let calibrating = false;
+let tipTimer = null;
+
+/* ---------- Tooltip ---------- */
+function showTip(it, e) {
+  clearTimeout(tipTimer);
+  tip.innerHTML = `<strong></strong><small></small>`;
+  tip.firstChild.textContent = it.name;
+  tip.lastChild.textContent = it.section + (checked[it.key] ? " — ✔ coletado" : "");
+  tip.style.display = "block";
+  moveTip(e);
+  if (e.pointerType === "touch") tipTimer = setTimeout(hideTip, 1800);
+}
+function moveTip(e) {
+  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = e.clientX + pad, top = e.clientY + pad + 4;
+  if (left + w > window.innerWidth - 6) left = e.clientX - w - pad;
+  if (top + h > window.innerHeight - 6) top = e.clientY - h - pad;
+  tip.style.left = Math.max(6, left) + "px";
+  tip.style.top = Math.max(6, top) + "px";
+}
+function hideTip() { tip.style.display = "none"; }
 
 /* ---------- Render ---------- */
 function place(el, it) {
@@ -111,24 +196,31 @@ function place(el, it) {
   el.style.height = (it.h / IMG_H * 100) + "%";
 }
 
+function setChecked(key, value) {
+  if (value) checked[key] = true; else delete checked[key];
+  (byKey[key] || []).forEach(el => el.classList.toggle("checked", !!value));
+}
+
 items.forEach(it => {
   const b = document.createElement("button");
   b.className = "hot" + (it.shape ? " shape" : "");
   b.type = "button";
-  b.title = it.section;
-  b.setAttribute("aria-label", it.section + " " + it.id);
+  b.setAttribute("aria-label", it.name);
   place(b, it);
-  if (checked[it.id]) b.classList.add("checked");
+  if (checked[it.key]) b.classList.add("checked");
   it.el = b;
+  (byKey[it.key] = byKey[it.key] || []).push(b);
 
   let dragging = false, moved = false;
 
-  b.addEventListener("click", () => {
+  b.addEventListener("pointerenter", e => showTip(it, e));
+  b.addEventListener("pointerleave", hideTip);
+
+  b.addEventListener("click", e => {
     if (calibrating) return;
-    checked[it.id] = !checked[it.id];
-    if (!checked[it.id]) delete checked[it.id];
-    b.classList.toggle("checked", !!checked[it.id]);
+    setChecked(it.key, !checked[it.key]);
     saveChecks(); updateProgress();
+    showTip(it, e);
   });
 
   b.addEventListener("pointerdown", e => {
@@ -138,6 +230,7 @@ items.forEach(it => {
     e.preventDefault();
   });
   b.addEventListener("pointermove", e => {
+    if (tip.style.display === "block") moveTip(e);
     if (!dragging) return;
     const r = stage.getBoundingClientRect();
     it.x = Math.round((e.clientX - r.left) / r.width  * IMG_W);
@@ -155,17 +248,18 @@ items.forEach(it => {
 
 /* ---------- Progresso ---------- */
 function updateProgress() {
-  const total = items.length;
-  const done = items.filter(i => checked[i.id]).length;
+  const real = items.filter(i => !i.twin);
+  const total = real.length;
+  const done = real.filter(i => checked[i.key]).length;
   const pct = total ? Math.round(done / total * 100) : 0;
   document.getElementById("total").textContent = `${done} / ${total} (${pct}%)`;
   document.getElementById("fill").style.width = pct + "%";
 
   const groups = {};
-  items.forEach(i => {
+  real.forEach(i => {
     groups[i.section] = groups[i.section] || { d: 0, t: 0 };
     groups[i.section].t++;
-    if (checked[i.id]) groups[i.section].d++;
+    if (checked[i.key]) groups[i.section].d++;
   });
   document.getElementById("sections").innerHTML = Object.entries(groups)
     .map(([name, g]) => `<span>${name}: <b>${g.d}/${g.t}</b></span>`).join("");
@@ -192,7 +286,7 @@ btnCal.addEventListener("click", () => {
 });
 
 btnCopy.addEventListener("click", async () => {
-  const txt = items.map(i => `  { id: "${i.id}", x: ${i.x}, y: ${i.y} }`).join(",\n");
+  const txt = items.map(i => `  { id: "${i.id}", name: "${i.name}", x: ${i.x}, y: ${i.y} }`).join(",\n");
   try { await navigator.clipboard.writeText("[\n" + txt + "\n]"); alert("Coordenadas copiadas!"); }
   catch (e) { prompt("Copie as coordenadas:", "[" + txt.replace(/\n/g, "") + "]"); }
 });
@@ -205,8 +299,8 @@ btnResetPos.addEventListener("click", () => {
 
 document.getElementById("btnReset").addEventListener("click", () => {
   if (!confirm("Zerar todo o progresso?")) return;
+  Object.keys(checked).forEach(k => setChecked(k, false));
   checked = {};
-  items.forEach(i => i.el.classList.remove("checked"));
   saveChecks(); updateProgress();
 });
 
@@ -228,8 +322,8 @@ fileIn.addEventListener("change", () => {
   reader.onload = () => {
     try {
       const data = JSON.parse(reader.result);
-      checked = data.checked || {};
-      items.forEach(i => i.el.classList.toggle("checked", !!checked[i.id]));
+      const incoming = data.checked || {};
+      Object.keys(byKey).forEach(k => setChecked(k, !!incoming[k]));
       saveChecks(); updateProgress();
     } catch (e) { alert("Arquivo inválido."); }
   };
