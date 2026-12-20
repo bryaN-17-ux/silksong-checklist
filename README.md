@@ -27,13 +27,25 @@ A imagem é usada apenas como base visual, sem fins comerciais e com crédito ex
 Se o(a) autor(a) da imagem ou a Team Cherry preferir que ela seja removida,
 abra uma *issue* ou entre em contato e o material será retirado prontamente.
 
+## Estrutura do projeto
+
+```
+index.html        página principal
+css/style.css     estilos
+js/items.js       nomes e coordenadas de cada item (edite aqui para corrigir nomes)
+js/tooltip.js     etiqueta com o nome do item
+js/app.js         lógica (marcar, progresso, calibrar, exportar)
+checklist.png     imagem base
+```
+
 ## Como usar
 
-1. Coloque `checklist.png` na mesma pasta do `index.html`.
+1. Mantenha a estrutura de pastas acima.
 2. Abra o `index.html` no navegador, ou publique pelo **GitHub Pages**
    (Settings → Pages → branch `main`, pasta `/ (root)`).
 
-## Ajustando os marcadores
+## Corrigindo um nome ou posição
 
-Clique em **Modo calibrar**, arraste cada marcador até o círculo correspondente
-e use **Copiar coordenadas** se quiser fixar as posições no código.
+- **Nome errado:** abra `js/items.js` e troque o texto da linha do item.
+- **Marcador fora do lugar:** clique em **Modo calibrar**, arraste o marcador até o
+  lugar certo e use **Copiar coordenadas**. Cole as linhas geradas em `js/items.js`.
