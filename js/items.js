@@ -3,6 +3,14 @@
    Cada item: ["Nome que aparece ao passar o mouse", x, y]
    x, y = centro do círculo na imagem original (688 x 1024)
 
+   ⚠️ REGRAS PARA NÃO PERDER O PROGRESSO DE QUEM USA O SITE ⚠️
+   O progresso é salvo pelo "id do grupo + POSIÇÃO do item na lista".
+   Por isso:
+     ✅ PODE: trocar o nome, mudar x/y, mudar w/h/left/right.
+     ✅ PODE: adicionar itens NOVOS no FINAL da lista de um grupo.
+     ❌ NÃO PODE: reordenar linhas, apagar linhas do meio ou
+                  trocar o "id" de um grupo.
+
    Opções de cada grupo:
      w, h     tamanho do marcador
      left     quanto a área clicável se estende para a esquerda do x
@@ -14,6 +22,11 @@
 
 const IMG_W = 688;
 const IMG_H = 1024;
+
+/* Aumente este número SOMENTE se você refizer as coordenadas padrão e quiser
+   que as posições calibradas salvas no navegador sejam descartadas.
+   (O progresso marcado NUNCA é afetado por este número.) */
+const LAYOUT_VERSION = 1;
 
 const GROUPS = [
 
@@ -68,12 +81,12 @@ const GROUPS = [
 
   /* ---------- Crests (ícone fica à direita do círculo) ---------- */
   { id: "crest", label: "Crests", w: 38, h: 38, left: 18, right: 160, mark: "left", items: [
-    ["Reaper Crest",    70, 280],
-    ["Wanderer Crest",  70, 326],
-    ["Beast Crest",     70, 375],
-    ["Witch Crest",    261, 280],
-    ["Architect Crest",261, 326],
-    ["Shaman Crest",   261, 375]
+    ["Reaper Crest",     70, 280],
+    ["Wanderer Crest",   70, 326],
+    ["Beast Crest",      70, 375],
+    ["Witch Crest",     261, 280],
+    ["Architect Crest", 261, 326],
+    ["Shaman Crest",    261, 375]
   ]},
 
   /* ---------- Bolsa e kit de ferramentas ---------- */

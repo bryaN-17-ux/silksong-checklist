@@ -1,9 +1,6 @@
-/* Lógica principal: monta os marcadores, salva progresso, calibra e exporta. */
+/* Lógica principal: monta os marcadores, mostra progresso, calibra e exporta. */
 (function () {
   "use strict";
-
-  const KEY_CHECK = "silksong-checklist-v3";
-  const KEY_POS   = "silksong-checklist-pos-v3";
 
   const stage = document.getElementById("stage");
 
@@ -15,7 +12,7 @@
       const n = i + 1;
       items.push({
         id:    `${g.id}-${n}`,
-        key:   g.twinOf ? `${g.twinOf}-${n}` : `${g.id}-${n}`,   // chave usada para marcar
+        key:   g.twinOf ? `${g.twinOf}-${n}` : `${g.id}-${n}`,   // chave do progresso (grupo + posição)
         twin:  !!g.twinOf,
         group: g.id,
         label: g.label,
@@ -31,26 +28,22 @@
   });
 
   /* ---------- Estado salvo ---------- */
-  function load(key, fallback) {
-    try { return JSON.parse(localStorage.getItem(key)) || fallback; }
-    catch (e) { return fallback; }
-  }
-
-  let checked = load(KEY_CHECK, {});
+  const loaded = Progress.loadChecked();
+  let checked = loaded.checked;
 
   const defaultPos = {};
   items.forEach(it => { defaultPos[it.id] = { x: it.x, y: it.y }; });
 
-  const savedPos = load(KEY_POS, {});
+  const savedPos = Progress.loadPositions(LAYOUT_VERSION);
   items.forEach(it => {
     if (savedPos[it.id]) { it.x = savedPos[it.id].x; it.y = savedPos[it.id].y; }
   });
 
-  function saveChecks() { localStorage.setItem(KEY_CHECK, JSON.stringify(checked)); }
+  function saveChecks() { Progress.saveChecked(checked); }
   function savePositions() {
     const out = {};
     items.forEach(i => { out[i.id] = { x: i.x, y: i.y }; });
-    localStorage.setItem(KEY_POS, JSON.stringify(out));
+    Progress.savePositions(out, LAYOUT_VERSION);
   }
 
   /* ---------- Marcadores ---------- */
@@ -189,13 +182,13 @@
   });
 
   btnResetPos.addEventListener("click", () => {
-    if (!confirm("Restaurar as posições originais dos marcadores?")) return;
+    if (!confirm("Restaurar as posições originais dos marcadores? (O progresso não é afetado.)")) return;
     items.forEach(i => { i.x = defaultPos[i.id].x; i.y = defaultPos[i.id].y; place(i.el, i); });
-    localStorage.removeItem(KEY_POS);
+    Progress.clearPositions();
   });
 
   document.getElementById("btnReset").addEventListener("click", () => {
-    if (!confirm("Zerar todo o progresso?")) return;
+    if (!confirm("Zerar TODO o progresso? Isso não pode ser desfeito.\n\nDica: use \"Exportar progresso\" antes para guardar um backup.")) return;
     Object.keys(byKey).forEach(k => setChecked(k, false));
     checked = {};
     saveChecks();
@@ -203,7 +196,7 @@
   });
 
   document.getElementById("btnExport").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify({ checked }, null, 2)], { type: "application/json" });
+    const blob = new Blob([Progress.buildExport(checked)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "silksong-progresso.json";
@@ -219,8 +212,9 @@
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const incoming = (JSON.parse(reader.result).checked) || {};
+        const incoming = Progress.parseImport(reader.result);
         Object.keys(byKey).forEach(k => setChecked(k, !!incoming[k]));
+        Object.keys(incoming).forEach(k => { if (!byKey[k]) checked[k] = true; }); // preserva chaves desconhecidas
         saveChecks();
         updateProgress();
       } catch (e) {
@@ -231,5 +225,9 @@
     fileIn.value = "";
   });
 
+  /* ---------- Início ---------- */
   updateProgress();
+  if (loaded.recovered > 0) {
+    alert(`Progresso anterior recuperado: ${loaded.recovered} item(ns) foram restaurados das versões antigas do site.`);
+  }
 })();
