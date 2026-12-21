@@ -67,23 +67,23 @@ const GROUPS = [
     ["Pale Steel Needle", 622, 175]
   ]},
 
-  /* ---------- Habilidades (Ancestral Arts) ---------- */
+  /* ---------- Habilidades (as 8 que contam para o 100%) ---------- */
   { id: "ability", label: "Habilidades", w: 36, h: 36, left: 70, right: 18, items: [
-    ["Swift Step",      115, 173],
-    ["Drifter's Cloak", 211, 173],
-    ["Cling Grip",      307, 173],
-    ["Needolin",        406, 173],
-    ["Needle Strike",   115, 220],
-    ["Clawline",        211, 220],
-    ["Faydown Cloak",   307, 220],
-    ["Silk Soar",       406, 220]
+    ["Swift Step",    115, 173],
+    ["Clawline",      211, 173],
+    ["Needolin",      307, 173],
+    ["Sylphsong",     406, 173],
+    ["Needle Strike", 115, 220],
+    ["Silk Soar",     211, 220],
+    ["Cling Grip",    307, 220],
+    ["Everbloom",     406, 220]
   ]},
 
   /* ---------- Crests (ícone fica à direita do círculo) ---------- */
   { id: "crest", label: "Crests", w: 38, h: 38, left: 18, right: 160, mark: "left", items: [
-    ["Reaper Crest",     70, 280],
-    ["Wanderer Crest",   70, 326],
-    ["Beast Crest",      70, 375],
+    ["Wanderer Crest",   70, 280],
+    ["Beast Crest",      70, 326],
+    ["Reaper Crest",     70, 375],
     ["Witch Crest",     261, 280],
     ["Architect Crest", 261, 326],
     ["Shaman Crest",    261, 375]
@@ -127,10 +127,10 @@ const GROUPS = [
 
   /* ---------- Ferramentas amarelas (12) ---------- */
   { id: "yellow", label: "Ferramentas Amarelas", w: 36, h: 36, left: 68, right: 18, items: [
-    ["Compass",         135, 815], ["Shard Pendant",    228, 815], ["Magnetite Brooch", 319, 815],
-    ["Weighted Belt",   135, 862], ["Barbed Bracelet",  228, 862], ["Dead Bug's Purse", 319, 862],
-    ["Magnetite Dice",  135, 910], ["Scuttlebrace",     228, 910], ["Ascendant's Grip", 319, 910],
-    ["Spider Strings",  135, 957], ["Silkspeed Anklets",228, 957], ["Thief's Mark",     319, 957]
+    ["Compass",         135, 815], ["Shard Pendant",     228, 815], ["Magnetite Brooch",   319, 815],
+    ["Weighted Belt",   135, 862], ["Barbed Bracelet",   228, 862], ["Dead Bug's Purse",   319, 862],
+    ["Magnetite Dice",  135, 910], ["Scuttlebrace",      228, 910], ["Thief's Mark",       319, 910],
+    ["Spider Strings",  135, 957], ["Ascendant's Grip",  228, 957], ["Silkspeed Anklets",  319, 957]
   ]},
 
   /* ---------- Silk Skills (6) ---------- */
