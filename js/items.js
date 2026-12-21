@@ -72,10 +72,10 @@ const GROUPS = [
     ["Swift Step",    115, 173],
     ["Clawline",      211, 173],
     ["Needolin",      307, 173],
-    ["Sylphsong",     406, 173],
-    ["Needle Strike", 115, 220],
+    ["Faydown Cloak",     406, 173],
+    ["Cling Grip", 115, 220],
     ["Silk Soar",     211, 220],
-    ["Cling Grip",    307, 220],
+    ["Sylphsong",    307, 220],
     ["Everbloom",     406, 220]
   ]},
 
