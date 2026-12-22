@@ -3,8 +3,8 @@
 Versão interativa e de código aberto do checklist 100% de *Hollow Knight: Silksong*.
 Clique em cada item para marcá-lo; passe o mouse (ou toque) para ver o nome.
 O progresso é salvo automaticamente no navegador (`localStorage`) e pode ser
-exportado/importado em JSON. Um painel no canto da tela reúne guias em vídeo
-de outros criadores para ajudar a encontrar cada item.
+exportado/importado em JSON. Um painel ao lado da imagem acompanha as pulgas,
+e outro no canto da tela reúne guias em vídeo de outros criadores.
 
 **Objetivo do projeto:** demonstrar que é possível transformar uma imagem de checklist
 em um site interativo. É um projeto de fã, educacional e sem fins lucrativos.
@@ -24,11 +24,13 @@ em um site interativo. É um projeto de fã, educacional e sem fins lucrativos.
     - Todas as Ferramentas: https://youtu.be/XA8JhVYsllQ
     - Metais Artesanais: https://youtu.be/cPQ3gxIyfk0
     - Bolsa de Ferramentas e Conjunto de Fabricação: https://youtu.be/5nVZhM__uU8
+    - Todas as Pulgas: https://youtu.be/gP2SIMF0Wr4
   - **Kushilin**
     - As 6 Habilidades de Seda: https://youtu.be/v9Ww4D_7veo
     - Os 6 Brasões: https://youtu.be/190WYCjsf3M
   - **ClickBait GamePlay**
     - Os 3 Corações de Seda: https://youtu.be/sAefl4In_qI
+    - Como chegar ao Ato 3: https://youtu.be/WQAfKOWAw5E
 
 - **Nomes dos itens:** conferidos na [Hollow Knight Wiki](https://hollowknight.wiki/w/Tool)
   e em guias da comunidade.
@@ -47,15 +49,17 @@ abra uma *issue* ou entre em contato e ele será retirado prontamente.
 ## Estrutura do projeto
 
 ```
-index.html        página principal
-css/style.css     estilos
-js/items.js       nomes e coordenadas de cada item (edite aqui para corrigir nomes)
-js/storage.js     salvamento do progresso no navegador
-js/tooltip.js     etiqueta com o nome do item
-js/app.js         lógica (marcar, progresso, calibrar, exportar)
-js/guides.js      lista dos guias em vídeo (edite aqui para adicionar vídeos)
-js/guides-ui.js   painel de guias em vídeo
-checklist.png     imagem base
+index.html          página principal
+css/style.css       estilos
+js/items.js         nomes e coordenadas de cada item da imagem (edite aqui para corrigir nomes)
+js/storage.js       salvamento do progresso no navegador
+js/tooltip.js       etiqueta com o nome do item
+js/app.js           lógica da imagem (marcar, progresso, calibrar, exportar)
+js/trackers.js      dados dos coletáveis do painel lateral, como as pulgas (edite aqui)
+js/trackers-ui.js   painel lateral de coletáveis
+js/guides.js        lista dos guias em vídeo (edite aqui para adicionar vídeos)
+js/guides-ui.js     painel de guias em vídeo
+checklist.png       imagem base
 ```
 
 ## Como usar
@@ -75,3 +79,9 @@ checklist.png     imagem base
 Abra `js/guides.js`, copie uma linha `{ title, goal, id }` dentro do canal certo
 (ou um bloco de canal novo) e preencha. O `id` é a parte do link depois de
 `youtu.be/` e antes do `?`.
+
+## Adicionando um coletável ao painel lateral
+
+Abra `js/trackers.js`, copie o bloco das pulgas e troque `id`, `title` e os itens
+`[número, "Local"]`. Não mude o `id` nem renumere itens depois de publicado,
+para não perder o progresso de quem já usa o site.

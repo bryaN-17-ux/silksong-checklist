@@ -39,6 +39,11 @@ const GUIDES = [
         title: "Bolsa de Ferramentas e Conjunto de Fabricação",
         goal: "Localização de todos os upgrades da Bolsa de Ferramentas e do Conjunto de Fabricação.",
         id: "5nVZhM__uU8"
+      },
+      {
+        title: "Todas as Pulgas",
+        goal: "Localização de todas as pulgas.",
+        id: "gP2SIMF0Wr4"
       }
     ]
   },
@@ -64,6 +69,11 @@ const GUIDES = [
         title: "Os 3 Corações de Seda",
         goal: "Como pegar os 3 corações de seda.",
         id: "sAefl4In_qI"
+      },
+      {
+        title: "Como chegar ao Ato 3",
+        goal: "Mostra como chegar ao Ato 3 do jogo.",
+        id: "WQAfKOWAw5E"
       }
     ]
   }

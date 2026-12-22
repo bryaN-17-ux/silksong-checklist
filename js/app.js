@@ -70,6 +70,22 @@
     };
   }
 
+  /* ---------- API para outros painéis (ex.: pulgas) ---------- */
+  const listeners = [];
+  function notify() {
+    listeners.forEach(fn => { try { fn(); } catch (e) { console.error(e); } });
+  }
+
+  window.Checklist = {
+    isChecked: key => !!checked[key],
+    toggle: key => {
+      setChecked(key, !checked[key]);
+      saveChecks();
+      notify();
+    },
+    onChange: fn => { listeners.push(fn); }
+  };
+
   items.forEach(it => {
     const b = document.createElement("button");
     b.type = "button";
@@ -128,7 +144,7 @@
     stage.appendChild(b);
   });
 
-  /* ---------- Progresso ---------- */
+  /* ---------- Progresso (somente os itens da imagem) ---------- */
   function updateProgress() {
     const real = items.filter(i => !i.twin);
     const total = real.length;
@@ -188,11 +204,12 @@
   });
 
   document.getElementById("btnReset").addEventListener("click", () => {
-    if (!confirm("Zerar TODO o progresso? Isso não pode ser desfeito.\n\nDica: use \"Exportar progresso\" antes para guardar um backup.")) return;
-    Object.keys(byKey).forEach(k => setChecked(k, false));
+    if (!confirm("Zerar TODO o progresso (imagem e pulgas)? Isso não pode ser desfeito.\n\nDica: use \"Exportar progresso\" antes para guardar um backup.")) return;
+    Object.keys(checked).forEach(k => setChecked(k, false));
     checked = {};
     saveChecks();
     updateProgress();
+    notify();
   });
 
   document.getElementById("btnExport").addEventListener("click", () => {
@@ -213,10 +230,12 @@
     reader.onload = () => {
       try {
         const incoming = Progress.parseImport(reader.result);
-        Object.keys(byKey).forEach(k => setChecked(k, !!incoming[k]));
-        Object.keys(incoming).forEach(k => { if (!byKey[k]) checked[k] = true; }); // preserva chaves desconhecidas
+        // o arquivo importado substitui o progresso atual
+        Object.keys(checked).forEach(k => { if (!incoming[k]) setChecked(k, false); });
+        Object.keys(incoming).forEach(k => setChecked(k, true));
         saveChecks();
         updateProgress();
+        notify();
       } catch (e) {
         alert("Arquivo inválido.");
       }
