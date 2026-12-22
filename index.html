@@ -31,9 +31,26 @@
 
 <div id="tip"></div>
 
+<!-- Painel de guias em vídeo -->
+<button id="guideToggle" class="guide-toggle" type="button" aria-expanded="false" aria-controls="guidePanel">
+  📺 Guias em vídeo
+</button>
+<aside id="guidePanel" class="guide-panel" hidden aria-label="Guias em vídeo">
+  <div class="guide-head">
+    <strong>Guias em vídeo</strong>
+    <button id="guideClose" class="guide-close" type="button" aria-label="Fechar painel">✕</button>
+  </div>
+  <p class="guide-note">
+    Vídeos feitos por outros criadores. Clique para assistir no YouTube, no canal de cada um.
+  </p>
+  <div id="guideList"></div>
+</aside>
+
 <footer>
   Imagem original do checklist: canal <strong>M4Ximizando</strong> —
   <a href="https://youtu.be/yO20K0Y3RBQ" target="_blank" rel="noopener">vídeo de origem</a>.<br>
+  Guias em vídeo: canais <strong>Japeta</strong>, <strong>Kushilin</strong> e <strong>ClickBait GamePlay</strong>
+  (todos os vídeos pertencem aos seus criadores).<br>
   Nomes dos itens conferidos na <a href="https://hollowknight.wiki/w/Tool" target="_blank" rel="noopener">Hollow Knight Wiki</a>.<br>
   Projeto de fã, sem fins lucrativos e sem vínculo oficial. Hollow Knight: Silksong © Team Cherry.<br>
   Veja o README do repositório para os créditos completos.
@@ -45,5 +62,7 @@
 <script src="js/storage.js"></script>
 <script src="js/tooltip.js"></script>
 <script src="js/app.js"></script>
+<script src="js/guides.js"></script>
+<script src="js/guides-ui.js"></script>
 </body>
 </html>
