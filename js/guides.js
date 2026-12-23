@@ -74,6 +74,11 @@ const GUIDES = [
         title: "Como chegar ao Ato 3",
         goal: "Mostra como chegar ao Ato 3 do jogo.",
         id: "WQAfKOWAw5E"
+      },
+      {
+        title: "Todos os Medalhões Memoriais",
+        goal: "Como pegar todos os medalhões memoriais.",
+        id: "0zs8kgcxsMw"
       }
     ]
   }

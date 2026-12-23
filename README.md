@@ -3,8 +3,10 @@
 Versão interativa e de código aberto do checklist 100% de *Hollow Knight: Silksong*.
 Clique em cada item para marcá-lo; passe o mouse (ou toque) para ver o nome.
 O progresso é salvo automaticamente no navegador (`localStorage`) e pode ser
-exportado/importado em JSON. Um painel ao lado da imagem acompanha as pulgas,
-e outro no canto da tela reúne guias em vídeo de outros criadores.
+exportado/importado em JSON. Um painel em abas ao lado da imagem acompanha pulgas,
+fragmentos de máscara, fragmentos de carretel e medalhões memoriais (e marca sozinho
+a máscara ou o carretel inteiro quando os fragmentos se completam). Outro painel, no canto
+da tela, reúne guias em vídeo de outros criadores.
 
 **Objetivo do projeto:** demonstrar que é possível transformar uma imagem de checklist
 em um site interativo. É um projeto de fã, educacional e sem fins lucrativos.
@@ -31,6 +33,7 @@ em um site interativo. É um projeto de fã, educacional e sem fins lucrativos.
   - **ClickBait GamePlay**
     - Os 3 Corações de Seda: https://youtu.be/sAefl4In_qI
     - Como chegar ao Ato 3: https://youtu.be/WQAfKOWAw5E
+    - Todos os Medalhões Memoriais: https://youtu.be/0zs8kgcxsMw
 
 - **Nomes dos itens:** conferidos na [Hollow Knight Wiki](https://hollowknight.wiki/w/Tool)
   e em guias da comunidade.
@@ -55,8 +58,8 @@ js/items.js         nomes e coordenadas de cada item da imagem (edite aqui para 
 js/storage.js       salvamento do progresso no navegador
 js/tooltip.js       etiqueta com o nome do item
 js/app.js           lógica da imagem (marcar, progresso, calibrar, exportar)
-js/trackers.js      dados dos coletáveis do painel lateral, como as pulgas (edite aqui)
-js/trackers-ui.js   painel lateral de coletáveis
+js/trackers.js      dados dos coletáveis do painel lateral (edite aqui)
+js/trackers-ui.js   painel lateral em abas e marcação automática
 js/guides.js        lista dos guias em vídeo (edite aqui para adicionar vídeos)
 js/guides-ui.js     painel de guias em vídeo
 checklist.png       imagem base
@@ -82,6 +85,6 @@ Abra `js/guides.js`, copie uma linha `{ title, goal, id }` dentro do canal certo
 
 ## Adicionando um coletável ao painel lateral
 
-Abra `js/trackers.js`, copie o bloco das pulgas e troque `id`, `title` e os itens
+Abra `js/trackers.js`, copie um bloco existente e troque `id`, `title`, `tab` e os itens
 `[número, "Local"]`. Não mude o `id` nem renumere itens depois de publicado,
 para não perder o progresso de quem já usa o site.

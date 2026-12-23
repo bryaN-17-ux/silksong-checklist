@@ -161,7 +161,7 @@ body.calibrating .hot {
   box-shadow: 0 4px 14px #000a;
 }
 
-/* ---------- Painel de coletáveis (pulgas etc.) ---------- */
+/* ---------- Painel de coletáveis (pulgas, máscaras, carretéis, medalhões) ---------- */
 .trackers {
   flex: 1 1 320px;
   max-width: 360px;
@@ -172,6 +172,33 @@ body.calibrating .hot {
   overflow-y: auto;
 }
 
+/* Abas */
+.t-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.t-tab {
+  flex: 1 1 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 6px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text);
+  background: #3a3a3a;
+  border: 1px solid #666;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.t-tab:hover { border-color: var(--gold); }
+.t-tab-count { font-size: .7rem; font-weight: 400; color: #bbb; }
+.t-tab.active { background: var(--gold); border-color: var(--gold); color: #000; }
+.t-tab.active .t-tab-count { color: #333; }
+
 .tracker {
   background: var(--panel);
   border: 1px solid #666;
@@ -179,6 +206,7 @@ body.calibrating .hot {
   padding: 12px 12px 56px;      /* espaço embaixo para o botão de guias não cobrir o fim da lista */
   margin-bottom: 12px;
 }
+.tracker[hidden] { display: none; }
 
 .t-head {
   display: flex;
@@ -201,6 +229,18 @@ body.calibrating .hot {
   width: 0;
   background: linear-gradient(90deg, var(--accent), var(--gold));
   transition: width .25s;
+}
+
+/* Linha "Máscaras completas: 2/5" */
+.t-combo {
+  margin: 0 0 8px;
+  padding: 6px 9px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(127, 214, 160, .12);
+  border: 1px solid rgba(127, 214, 160, .4);
+  border-radius: 8px;
 }
 
 .t-guide {
@@ -249,6 +289,7 @@ body.calibrating .hot {
   cursor: pointer;
   transition: background .15s, border-color .15s;
 }
+.t-item[hidden] { display: none; }
 .t-item:hover { border-color: var(--gold); }
 
 .t-num   { min-width: 1.7em; font-weight: 700; color: var(--gold); }

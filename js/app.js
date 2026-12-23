@@ -70,19 +70,30 @@
     };
   }
 
-  /* ---------- API para outros painéis (ex.: pulgas) ---------- */
+  /* ---------- API para outros painéis (pulgas, máscaras, carretéis...) ---------- */
   const listeners = [];
   function notify() {
     listeners.forEach(fn => { try { fn(); } catch (e) { console.error(e); } });
   }
 
+  // Aplica várias mudanças de uma vez: { "chave": true/false, ... }
+  function apply(changes) {
+    let any = false;
+    Object.keys(changes).forEach(k => {
+      const v = !!changes[k];
+      if (!!checked[k] !== v) { setChecked(k, v); any = true; }
+    });
+    if (any) {
+      saveChecks();
+      updateProgress();
+      notify();
+    }
+  }
+
   window.Checklist = {
     isChecked: key => !!checked[key],
-    toggle: key => {
-      setChecked(key, !checked[key]);
-      saveChecks();
-      notify();
-    },
+    toggle: key => apply({ [key]: !checked[key] }),
+    apply,
     onChange: fn => { listeners.push(fn); }
   };
 
@@ -204,7 +215,7 @@
   });
 
   document.getElementById("btnReset").addEventListener("click", () => {
-    if (!confirm("Zerar TODO o progresso (imagem e pulgas)? Isso não pode ser desfeito.\n\nDica: use \"Exportar progresso\" antes para guardar um backup.")) return;
+    if (!confirm("Zerar TODO o progresso (imagem e painel lateral)? Isso não pode ser desfeito.\n\nDica: use \"Exportar progresso\" antes para guardar um backup.")) return;
     Object.keys(checked).forEach(k => setChecked(k, false));
     checked = {};
     saveChecks();
